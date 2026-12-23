@@ -1,0 +1,92 @@
+{
+  "timeout_sec": 20,
+  "retries": 2,
+  "sources": [
+    {
+      "id": "tsetmc_web",
+      "name": "TSETMC",
+      "layer": "official",
+      "checker": "http_probe",
+      "url": "https://www.tsetmc.com/",
+      "method": "GET",
+      "expected_statuses": [200, 301, 302],
+      "tags": ["prices", "orderbook", "market_watch"]
+    },
+    {
+      "id": "codal_portal",
+      "name": "Codal",
+      "layer": "official",
+      "checker": "http_probe",
+      "url": "https://www.codal.ir/",
+      "method": "GET",
+      "expected_statuses": [200, 301, 302],
+      "tags": ["filings", "financials"]
+    },
+    {
+      "id": "amar_portal",
+      "name": "Statistical Center of Iran",
+      "layer": "official",
+      "checker": "http_probe",
+      "url": "https://amar.org.ir/",
+      "method": "GET",
+      "expected_statuses": [200, 301, 302],
+      "tags": ["macro", "cpi", "excel"]
+    },
+    {
+      "id": "data_gov_ir",
+      "name": "data.gov.ir",
+      "layer": "official",
+      "checker": "http_probe",
+      "url": "https://data.gov.ir/",
+      "method": "GET",
+      "expected_statuses": [200, 301, 302],
+      "tags": ["open_data", "catalog"]
+    },
+    {
+      "id": "csdiran_xlsx",
+      "name": "CSDIRAN DPSS Report",
+      "layer": "official",
+      "checker": "file_headers",
+      "url": "https://csdiran.ir/Content/dpss/dpss-report.xlsx",
+      "method": "HEAD",
+      "expected_statuses": [200],
+      "tags": ["settlement", "xlsx", "etag"]
+    },
+    {
+      "id": "seo_portal",
+      "name": "SEO Iran",
+      "layer": "official",
+      "checker": "http_probe",
+      "url": "https://www.seo.ir/",
+      "method": "GET",
+      "expected_statuses": [200, 301, 302],
+      "tags": ["regulations", "pdf"]
+    },
+    {
+      "id": "gh_pytse_client",
+      "name": "Glyphack/pytse-client",
+      "layer": "client",
+      "checker": "github_repo",
+      "repo": "Glyphack/pytse-client",
+      "tags": ["python", "gpl-3.0"]
+    },
+    {
+      "id": "hf_tedpix",
+      "name": "Farmaanaa/iran_tedpix_stock_index_daily",
+      "layer": "dataset",
+      "checker": "hf_dataset",
+      "dataset": "Farmaanaa/iran_tedpix_stock_index_daily",
+      "tags": ["parquet", "tedpix"]
+    },
+    {
+      "id": "investats_catalog",
+      "name": "investats.net",
+      "layer": "commercial",
+      "checker": "http_probe",
+      "url": "https://investats.net/",
+      "method": "GET",
+      "expected_statuses": [200, 301, 302, 403],
+      "tags": ["paid", "api", "multi_market"]
+    }
+  ]
+}
